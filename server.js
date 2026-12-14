@@ -82,7 +82,7 @@ app.put('/api/documents/:id', requireAuth, async (req, res) => {
   const doc = await Document.findOneAndUpdate(
     { _id: req.params.id, userId: req.userId },
     { ...(title !== undefined && { title }), ...(content !== undefined && { content }) },
-    { new: true }
+    { returnDocument: 'after' }
   );
   if (!doc) return res.status(404).json({ error: 'Not found' });
   res.json(doc);
